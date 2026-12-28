@@ -50,7 +50,7 @@ metrikler = {
     "Accuracy": accuracy_score(y_test, y_tahmin),
     "Precision": precision_score(y_test, y_tahmin, zero_division=0),
     "Recall": recall_score(y_test, y_tahmin, zero_division=0),
-    "F1 Score": f1_score(y_test, y_tahmin, zero_division=0),
+    "F1_Score": f1_score(y_test, y_tahmin, zero_division=0),
 }
 
 print("\nModel parametreleri:")
@@ -60,3 +60,15 @@ for ad, deger in model_parametreleri.items():
 print("\nMetrikler (test verisi):")
 for ad, deger in metrikler.items():
     print(f"  {ad}: {deger:.4f}")
+
+import mlflow
+import mlflow.sklearn
+
+mlflow.set_tracking_uri(uri="http://127.0.0.1:5000/")
+mlflow.set_experiment("Muhammet Diktepe 2505911002")
+
+with mlflow.start_run(run_name="Passive Aggressive"):
+    mlflow.set_tag("mlflow.user", "Muhammet Diktepe 2505911002")
+    mlflow.log_params(model_parametreleri)
+    mlflow.log_metrics(metrikler)
+    mlflow.sklearn.log_model(model, name="model")

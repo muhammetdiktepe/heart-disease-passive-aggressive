@@ -43,7 +43,7 @@ işaretine göre "Yes" ya da "No" der. Adını öğrenme kuralından alır:
 | Accuracy | 0.5075 |
 | Precision | 0.1994 |
 | Recall | 0.4850 |
-| F1 Score | 0.2826 |
+| F1_Score | 0.2826 |
 
 **Yorum:** Veri dengesiz (%80 No, %20 Yes). `class_weight="balanced"` kullanılmasaydı model herkese
 "No" diyerek ~%80 accuracy alırdı, ama Recall 0 olurdu, yani hiçbir hastayı yakalayamazdı.
@@ -53,9 +53,24 @@ Dengeleme ile model hastaların yaklaşık yarısını yakalıyor. Metriklerin d
 ## Çalıştırma
 
 1. Veri setini Kaggle'dan indirip `heart_disease.csv` dosyasını `data/` klasörüne koyun.
-2. Komutlar:
+2. MLflow sunucusunu başlatın (aşağıdaki MLflow bölümü).
+3. Komutlar:
 
 ```bash
 pip install -r requirements.txt
 python heart_disease_pa.py
 ```
+
+## MLflow
+
+MLflow kısmı, dersteki `MlFlowileIlkDeneyim/ilkDeneyim.py` örneğinin düzenini izler
+([semihacmali/Operasyonel-Yapay-Zeka](https://github.com/semihacmali/Operasyonel-Yapay-Zeka)).
+Parametreler (`log_params`), metrikler (`log_metrics`) ve model (`log_model`) MLflow sunucusuna kaydedilir.
+
+Kodu çalıştırmadan önce sunucuyu ayrı bir terminalde başlatın ve açık bırakın:
+
+```bash
+python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Kod bittikten sonra sonuçlar http://127.0.0.1:5000 adresinde görünür.
